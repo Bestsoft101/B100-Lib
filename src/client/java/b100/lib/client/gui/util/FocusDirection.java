@@ -1,6 +1,6 @@
 package b100.lib.client.gui.util;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLKeycode;
 
 public enum FocusDirection {
 	
@@ -42,14 +42,14 @@ public enum FocusDirection {
 	}
 	
 	public static FocusDirection get(int keyCode, int modifiers) {
-		boolean shift = (modifiers & GLFW.GLFW_MOD_SHIFT) > 0;
-		if(keyCode == GLFW.GLFW_KEY_TAB) return shift ? PREV_ELEMENT : NEXT_ELEMENT;
-		if(keyCode == GLFW.GLFW_KEY_UP) return UP;
-		if(keyCode == GLFW.GLFW_KEY_DOWN) return DOWN;
-		if(keyCode == GLFW.GLFW_KEY_LEFT) return LEFT;
-		if(keyCode == GLFW.GLFW_KEY_RIGHT) return RIGHT;
-		if(keyCode == GLFW.GLFW_KEY_HOME) return HOME;
-		if(keyCode == GLFW.GLFW_KEY_END) return END;
+		boolean shift = (modifiers & SDLKeycode.SDL_KMOD_SHIFT) > 0;
+		if(keyCode == SDLKeycode.SDLK_TAB) return shift ? PREV_ELEMENT : NEXT_ELEMENT;
+		if(keyCode == SDLKeycode.SDLK_UP) return UP;
+		if(keyCode == SDLKeycode.SDLK_DOWN) return DOWN;
+		if(keyCode == SDLKeycode.SDLK_LEFT) return LEFT;
+		if(keyCode == SDLKeycode.SDLK_RIGHT) return RIGHT;
+		if(keyCode == SDLKeycode.SDLK_HOME) return HOME;
+		if(keyCode == SDLKeycode.SDLK_END) return END;
 		return null;
 	}
 	

@@ -1,6 +1,6 @@
 package b100.lib.client.gui.element;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLKeycode;
 
 import b100.lib.client.gui.listener.FocusListener;
 import b100.lib.client.gui.listener.SliderListener;
@@ -123,16 +123,16 @@ public abstract class GuiSlider<T> extends GuiElement implements Focusable {
 	
 	@Override
 	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
-		if(pressed && key == GLFW.GLFW_KEY_ENTER && focused) {
+		if(pressed && key == SDLKeycode.SDLK_RETURN && focused) {
 			selected = !selected;
 			return true;
 		}
 		if(pressed && selected) {
-			if(key == GLFW.GLFW_KEY_LEFT) {
+			if(key == SDLKeycode.SDLK_LEFT) {
 				setValue(getNextSliderValue(getValue(), -1, modifiers));
 				return true;
 			}
-			if(key == GLFW.GLFW_KEY_RIGHT) {
+			if(key == SDLKeycode.SDLK_RIGHT) {
 				setValue(getNextSliderValue(getValue(), 1, modifiers));
 				return true;
 			}

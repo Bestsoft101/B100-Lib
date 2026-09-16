@@ -60,12 +60,12 @@ public class ScreenWrapper extends Screen {
 	
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		return screen.keyEvent(event.key(), event.scancode(), event.modifiers(), true);
+		return screen.keyEvent(event.keycode(), 0, event.modifiers(), true);
 	}
 	
 	@Override
 	public boolean keyReleased(KeyEvent event) {
-		return screen.keyEvent(event.key(), event.scancode(), event.modifiers(), false);
+		return screen.keyEvent(event.keycode(), 0, event.modifiers(), false);
 	}
 	
 	@Override

@@ -1,6 +1,6 @@
 package b100.lib.client.gui.element;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLKeycode;
 
 import b100.lib.client.gui.listener.ActionListener;
 import b100.lib.client.gui.listener.FocusListener;
@@ -72,8 +72,8 @@ public class GuiButton extends GuiElement implements Focusable {
 	
 	@Override
 	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
-		if(pressed && focused && (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_SPACE)) {
-			final boolean shift = (modifiers & GLFW.GLFW_MOD_SHIFT) != 0;
+		if(pressed && focused && (key == SDLKeycode.SDLK_RETURN || key == SDLKeycode.SDLK_SPACE)) {
+			final boolean shift = (modifiers & SDLKeycode.SDL_KMOD_SHIFT) != 0;
 			
 			clickButton(shift ? 1 : 0);
 			return true;

@@ -1,6 +1,6 @@
 package b100.lib.client.gui.screen;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLKeycode;
 
 import b100.lib.Print;
 import b100.lib.client.gui.element.Focusable;
@@ -71,7 +71,7 @@ public abstract class GuiScreen extends GuiContainer implements IScreen, FocusLi
 	
 	@Override
 	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
-		if(pressed && key == GLFW.GLFW_KEY_ESCAPE) {
+		if(pressed && key == SDLKeycode.SDLK_ESCAPE) {
 			close();
 			return true;
 		}
@@ -80,7 +80,7 @@ public abstract class GuiScreen extends GuiContainer implements IScreen, FocusLi
 			return true;
 		}
 		
-		if(pressed && key == GLFW.GLFW_KEY_BACKSPACE) {
+		if(pressed && key == SDLKeycode.SDLK_BACKSPACE) {
 			back();
 			return true;
 		}

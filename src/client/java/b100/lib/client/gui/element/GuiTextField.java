@@ -55,9 +55,9 @@ public class GuiTextField extends GuiElement implements Focusable {
 	@Override
 	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
 		if(pressed) {
-			return widget.keyPressed(new KeyEvent(key, scancode, modifiers));
+			return widget.keyPressed(new KeyEvent(key, key, modifiers));
 		}else {
-			return widget.keyReleased(new KeyEvent(key, scancode, modifiers));
+			return widget.keyReleased(new KeyEvent(key, key, modifiers));
 		}
 	}
 	

@@ -1,6 +1,6 @@
 package b100.lib.client.gui.element;
 
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLKeycode;
 
 import b100.lib.client.gui.screen.GuiScreen;
 import net.minecraft.network.chat.Component;
@@ -42,8 +42,8 @@ public class GuiEnumSlider<E extends Enum<E>> extends GuiSlider<E> {
 	protected E getNextSliderValue(E prev, int direction, int modifiers) {
 		int index = indexOf(sliderValue);
 		
-		final boolean ctrl = (modifiers & GLFW.GLFW_MOD_CONTROL) != 0;
-		final boolean shift = (modifiers & GLFW.GLFW_MOD_SHIFT) != 0;
+		final boolean ctrl = (modifiers & SDLKeycode.SDL_KMOD_CTRL) != 0;
+		final boolean shift = (modifiers & SDLKeycode.SDL_KMOD_SHIFT) != 0;
 		
 		int interval = 1;
 		if(ctrl && shift) {
