@@ -27,13 +27,13 @@ public class GuiContainer extends GuiElement implements FocusListener {
 	}
 	
 	@Override
-	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
+	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed, boolean repeat) {
 		for(int i=0; i < elements.size(); i++) {
-			if(elements.get(i).keyEvent(key, scancode, modifiers, pressed)) {
+			if(elements.get(i).keyEvent(key, scancode, modifiers, pressed, repeat)) {
 				return true;
 			}
 		}
-		return super.keyEvent(key, scancode, modifiers, pressed);
+		return super.keyEvent(key, scancode, modifiers, pressed, repeat);
 	}
 	
 	@Override

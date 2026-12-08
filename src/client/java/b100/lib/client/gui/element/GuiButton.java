@@ -71,7 +71,7 @@ public class GuiButton extends GuiElement implements Focusable {
 	}
 	
 	@Override
-	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
+	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed, boolean repeat) {
 		if(pressed && focused && (key == SDLKeycode.SDLK_RETURN || key == SDLKeycode.SDLK_SPACE)) {
 			final boolean shift = (modifiers & SDLKeycode.SDL_KMOD_SHIFT) != 0;
 			

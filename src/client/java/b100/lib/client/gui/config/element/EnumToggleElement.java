@@ -2,6 +2,9 @@ package b100.lib.client.gui.config.element;
 
 import java.util.function.Consumer;
 import java.util.function.Function;
+
+import org.lwjgl.sdl.SDLMouse;
+
 import net.minecraft.network.chat.Component;
 import b100.lib.client.gui.config.base.ButtonOptionElement;
 import b100.lib.client.gui.config.base.ConfigElement;
@@ -24,7 +27,7 @@ public class EnumToggleElement<E extends Enum<E>> extends ButtonOptionElement<E>
 
 	@Override
 	public void onClick(int mouseButton) {
-		value = getNextValue(value, mouseButton == 1 ? -1 : 1);
+		value = getNextValue(value, mouseButton == SDLMouse.SDL_BUTTON_RIGHT ? -1 : 1);
 
 		configElementListeners.forEach(listener -> listener.valueChanged(this));
 		

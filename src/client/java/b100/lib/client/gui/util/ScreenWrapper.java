@@ -22,6 +22,9 @@ public class ScreenWrapper extends Screen {
 	private int backgroundScissorY;
 	private int backgroundScissorWidth;
 	private int backgroundScissorHeight;
+
+	private double mouseX;
+	private double mouseY;
 	
 	public ScreenWrapper(GuiScreen screen) {
 		super(null);
@@ -30,8 +33,8 @@ public class ScreenWrapper extends Screen {
 	}
 	
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-		super.extractRenderState(graphics, mouseX, mouseY, a);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
 		
 		utils.setGraphics(graphics);
 		utils.setFont(font);
@@ -60,12 +63,12 @@ public class ScreenWrapper extends Screen {
 	
 	@Override
 	public boolean keyPressed(KeyEvent event) {
-		return screen.keyEvent(event.keycode(), 0, event.modifiers(), true);
+		return screen.keyEvent(event.keycode(), 0, event.modifiers(), true, event.repeat());
 	}
 	
 	@Override
 	public boolean keyReleased(KeyEvent event) {
-		return screen.keyEvent(event.keycode(), 0, event.modifiers(), false);
+		return screen.keyEvent(event.keycode(), 0, event.modifiers(), false, event.repeat());
 	}
 	
 	@Override
@@ -81,6 +84,12 @@ public class ScreenWrapper extends Screen {
 	@Override
 	public boolean mouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount) {
 		return screen.scrollEvent(horizontalAmount, verticalAmount, mouseX, mouseY);
+	}
+	
+	@Override
+	public void mouseMoved(double x, double y) {
+		this.mouseX = x;
+		this.mouseY = y;
 	}
 	
 	@Override
@@ -109,7 +118,7 @@ public class ScreenWrapper extends Screen {
 	}
 	
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 		if(enableBackground || minecraft.level == null) {
 			boolean scissor = false;
 			if(enableBackgroundScissor && minecraft.level != null) {
@@ -117,7 +126,7 @@ public class ScreenWrapper extends Screen {
 				scissor = true;
 			}
 			
-			super.extractBackground(graphics, mouseX, mouseY, a);
+			super.extractBackground(graphics);
 			
 			if(scissor) {
 				utils.disableScissor();

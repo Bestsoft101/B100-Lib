@@ -8,9 +8,9 @@ import b100.lib.client.mixin.IScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.MultiLineLabel;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -105,11 +105,11 @@ public class GuiUtils {
 	////////////////////////////////
 	
 	public void drawSprite(Identifier texture, int x, int y, int width, int height) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, texture, x, y, width, height);
+		graphics.blitSprite(GuiPipeline.TEXTURED, texture, x, y, width, height);
 	}
 	
 	public void drawTexture(Identifier texture, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
-		graphics.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight);
+		graphics.blit(GuiPipeline.TEXTURED, texture, x, y, u, v, width, height, textureWidth, textureHeight);
 	}
 	
 	public void drawRectangle(int x, int y, int w, int h, int color) {
@@ -132,12 +132,8 @@ public class GuiUtils {
 	
 	////////////////////////////////
 	
-	public void playSound(SoundEvent sound) {
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0f));
-	}
-	
-	public void playSound(Holder.Reference<SoundEvent> sound) {
-		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, 1.0f));
+	public void playSound(Holder<SoundEvent> sound) {
+		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound));
 	}
 	
 	public boolean isInWorld() {

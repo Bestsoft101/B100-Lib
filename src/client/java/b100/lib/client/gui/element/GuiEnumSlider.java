@@ -4,7 +4,6 @@ import org.lwjgl.sdl.SDLKeycode;
 
 import b100.lib.client.gui.screen.GuiScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public class GuiEnumSlider<E extends Enum<E>> extends GuiSlider<E> {
 
@@ -60,14 +59,14 @@ public class GuiEnumSlider<E extends Enum<E>> extends GuiSlider<E> {
 		final int steps = type.getEnumConstants().length - 1;
 		final int index = indexOf(value);
 		
-		return Mth.clamp(index / (float) steps, 0.0f, 1.0f);
+		return Math.clamp(index / (float) steps, 0.0f, 1.0f);
 	}
 
 	@Override
 	protected E convertFloatToSliderValue(float value) {
 		final int steps = type.getEnumConstants().length - 1;
 		
-		return getValue(Mth.clamp(Math.round(value * steps), 0, steps));
+		return getValue(Math.clamp(Math.round(value * steps), 0, steps));
 	}
 	
 	protected int indexOf(E value) {

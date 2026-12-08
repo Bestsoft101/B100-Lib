@@ -15,7 +15,7 @@ public abstract class GuiElement {
 	
 	private GuiContainer container;
 	
-	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
+	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed, boolean repeat) {
 		return false;
 	}
 	

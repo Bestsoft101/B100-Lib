@@ -1,6 +1,7 @@
 package b100.lib.client.gui.element;
 
 import org.lwjgl.sdl.SDLKeycode;
+import org.lwjgl.sdl.SDLMouse;
 
 import b100.lib.client.gui.listener.FocusListener;
 import b100.lib.client.gui.listener.SliderListener;
@@ -11,7 +12,6 @@ import b100.lib.client.gui.util.Textures;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 
 public abstract class GuiSlider<T> extends GuiElement implements Focusable {
 	
@@ -62,7 +62,7 @@ public abstract class GuiSlider<T> extends GuiElement implements Focusable {
 		if(dragging) {
 			float mouseX = (float) screen.mouseX;
 			float f = (mouseX - posX - (HANDLE_WIDTH / 2)) / (width - HANDLE_WIDTH);
-			f = Mth.clamp(f, 0.0f, 1.0f);
+			f = Math.clamp(f, 0.0f, 1.0f);
 			T newValue = convertFloatToSliderValue(f);
 			setValue(newValue);
 		}
@@ -108,7 +108,7 @@ public abstract class GuiSlider<T> extends GuiElement implements Focusable {
 	
 	@Override
 	public boolean mouseEvent(int button, boolean pressed, double mouseX, double mouseY) {
-		if(button == 0) {
+		if(button == SDLMouse.SDL_BUTTON_LEFT) {
 			if(pressed && screen.isMouseOver(this) && slideable) {
 				dragging = true;
 				utils.playSound(SoundEvents.UI_BUTTON_CLICK);
@@ -122,7 +122,7 @@ public abstract class GuiSlider<T> extends GuiElement implements Focusable {
 	}
 	
 	@Override
-	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
+	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed, boolean repeat) {
 		if(pressed && key == SDLKeycode.SDLK_RETURN && focused) {
 			selected = !selected;
 			return true;

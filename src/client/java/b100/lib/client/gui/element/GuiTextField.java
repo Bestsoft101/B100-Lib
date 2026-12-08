@@ -49,15 +49,15 @@ public class GuiTextField extends GuiElement implements Focusable {
 		if(widget.getHeight() != height) {
 			widget.setHeight(height);
 		}
-		widget.extractRenderState(utils.getGraphics(), 0, 0, 1.0f);
+		widget.extractRenderState(utils.getGraphics());
 	}
 	
 	@Override
-	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
+	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed, boolean repeat) {
 		if(pressed) {
-			return widget.keyPressed(new KeyEvent(key, key, modifiers));
+			return widget.keyPressed(new KeyEvent(key, key, modifiers, repeat));
 		}else {
-			return widget.keyReleased(new KeyEvent(key, key, modifiers));
+			return widget.keyReleased(new KeyEvent(key, key, modifiers, repeat));
 		}
 	}
 	

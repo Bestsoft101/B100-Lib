@@ -70,13 +70,13 @@ public abstract class GuiScreen extends GuiContainer implements IScreen, FocusLi
 	}
 	
 	@Override
-	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed) {
+	public boolean keyEvent(int key, int scancode, int modifiers, boolean pressed, boolean repeat) {
 		if(pressed && key == SDLKeycode.SDLK_ESCAPE) {
 			close();
 			return true;
 		}
 		
-		if(super.keyEvent(key, scancode, modifiers, pressed)) {
+		if(super.keyEvent(key, scancode, modifiers, pressed, repeat)) {
 			return true;
 		}
 		

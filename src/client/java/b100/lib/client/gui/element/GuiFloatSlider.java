@@ -4,7 +4,6 @@ import org.lwjgl.sdl.SDLKeycode;
 
 import b100.lib.client.gui.screen.GuiScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public class GuiFloatSlider extends GuiSlider<Float> {
 	
@@ -24,7 +23,7 @@ public class GuiFloatSlider extends GuiSlider<Float> {
 	@Override
 	public void setValue(Float value) {
 		if(sliderValue != value) {
-			sliderValue = Mth.clamp(value, 0.0f, 1.0f);
+			sliderValue = Math.clamp(value, 0.0f, 1.0f);
 			onValueChange(value);
 		}
 	}

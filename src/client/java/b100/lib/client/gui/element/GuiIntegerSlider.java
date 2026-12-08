@@ -4,7 +4,6 @@ import org.lwjgl.sdl.SDLKeycode;
 
 import b100.lib.client.gui.screen.GuiScreen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 public class GuiIntegerSlider extends GuiSlider<Integer> {
 
@@ -35,7 +34,7 @@ public class GuiIntegerSlider extends GuiSlider<Integer> {
 	@Override
 	public void setValue(Integer value) {
 		if(sliderValue != value) {
-			sliderValue = Mth.clamp(value, offset, offset + steps - 1);
+			sliderValue = Math.clamp(value, offset, offset + steps - 1);
 			onValueChange(value);
 		}
 	}
@@ -62,12 +61,12 @@ public class GuiIntegerSlider extends GuiSlider<Integer> {
 	
 	@Override
 	protected float getSliderValueAsFloat(Integer value) {
-		return Mth.clamp((value - offset) / (float) (steps - 1), 0.0f, 1.0f);
+		return Math.clamp((value - offset) / (float) (steps - 1), 0.0f, 1.0f);
 	}
 
 	@Override
 	protected Integer convertFloatToSliderValue(float value) {
-		return Mth.clamp(Math.round(value * (steps - 1)), 0, steps - 1) + offset;
+		return Math.clamp(Math.round(value * (steps - 1)), 0, steps - 1) + offset;
 	}
 	
 }
